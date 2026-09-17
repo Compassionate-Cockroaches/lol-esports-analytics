@@ -89,7 +89,7 @@ Oracle's Elixir CSV
 ```
 
 ```
-ProjectDatabase/
+lol-esports-analytics/
 ├── backend/            # FastAPI application
 │   ├── app/
 │   │   ├── main.py             # App factory, CORS, router registration
