@@ -23,6 +23,54 @@ What the system does:
 - Renders the data in a React single-page app with sortable and paginated tables, detail pages and Recharts visualisations.
 - Enforces role-based access control with JWT authentication, so reads are public while writes are admin-only.
 
+The instance shown below was loaded with 174 tournaments, 9,804 matches, 426 teams and 2,933 players.
+
+---
+
+## 🖼️ Showcase
+
+### Dashboard
+
+Totals across the loaded dataset, with quick actions into each section.
+
+![Dashboard showing platform totals and quick actions](docs/screenshots/dashboard.png)
+
+### Analytics
+
+Player, team and tournament leaderboards, filterable by year, league, split, position and playoffs, with the ranking metric selectable between KDA, DPM, CS/min, vision and win rate.
+
+![Analytics dashboard with player leaderboard and charts](docs/screenshots/analytics.png)
+
+### Entity lists
+
+Every entity list shares the same table component, with search, sorting and pagination. Players, matches and tournaments look the same, with filters appropriate to each.
+
+![Teams list with search, sorting and pagination](docs/screenshots/teams-list.png)
+
+### Team detail
+
+Aggregated win rate and KDA, win/loss distribution, tournament history, the roster with per-player splits, and recent match results.
+
+![Team detail page for T1](docs/screenshots/team-detail.png)
+
+### Match detail
+
+Both sides of a single game with the full per-player scoreboard: champion, K/D/A, CS, gold, damage, vision and kill participation.
+
+![Match detail page with per-player scoreboard for both teams](docs/screenshots/match-detail.png)
+
+### Tournament detail
+
+Tournament summary with team standings ranked by wins and win rate.
+
+![Tournament detail page for Worlds 2024 with team standings](docs/screenshots/tournament-detail.png)
+
+### User administration
+
+Admin-only account management. Email addresses are masked in this screenshot.
+
+![Users administration page listing accounts and roles](docs/screenshots/users-list.png)
+
 ---
 
 ## 🏗️ Architecture
