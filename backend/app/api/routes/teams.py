@@ -63,7 +63,7 @@ async def read_team(
 async def create_team(
     team_data: TeamCreate,
     session: Annotated[Session, Depends(get_session)],
-    current_user=Annotated[User, Depends(require_admin)],
+    current_user: Annotated[User, Depends(require_admin)],
 ):
     """Create new team (Admin only)"""
     # Check if team name already exists
@@ -115,7 +115,7 @@ async def update_team(
 async def delete_team(
     team_id: str,
     session: Annotated[Session, Depends(get_session)],
-    current_user=Depends(require_admin),
+    current_user: Annotated[User, Depends(require_admin)],
 ):
     """Delete team (Admin only)"""
     team = session.get(Team, team_id)
