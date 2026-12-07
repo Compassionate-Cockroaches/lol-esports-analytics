@@ -42,7 +42,9 @@ async def register(
         email=user_data.email,
         full_name=user_data.full_name,
         hashed_password=hashed_password,
-        role=user_data.role
+        # Registration is open, so it never grants privileges: admin and
+        # analyst accounts are seeded directly in the database.
+        role="public",
     )
     
     session.add(db_user)

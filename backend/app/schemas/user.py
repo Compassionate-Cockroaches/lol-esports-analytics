@@ -16,7 +16,6 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     password: str
-    role: str = "public"
 
 class UserUpdate(BaseModel):
     email: Optional[EmailStr] = None
