@@ -75,7 +75,7 @@ Admin-only account management. Email addresses are masked in this screenshot.
 
 ## 🏗️ Architecture
 
-```
+```text
 Oracle's Elixir CSV
         │
         ▼
@@ -88,7 +88,7 @@ Oracle's Elixir CSV
                                     React 19 + TanStack Query (Vite SPA)
 ```
 
-```
+```text
 lol-esports-analytics/
 ├── backend/            # FastAPI application
 │   ├── app/
@@ -99,6 +99,7 @@ lol-esports-analytics/
 │   │   └── api/
 │   │       ├── deps.py         # Auth dependencies and role guards
 │   │       └── routes/         # auth, users, teams, players, tournaments, matches, analytics
+│   ├── tests/                  # pytest suite: authorization and registration
 │   └── requirements.txt
 ├── frontend/           # React + TypeScript + Vite SPA
 │   └── src/
@@ -122,7 +123,7 @@ lol-esports-analytics/
 ## 🧱 Database Schema
 
 The schema normalises the flat Oracle's Elixir export into six entities, plus a `users` table for application accounts.
-All primary keys are `CHAR(36)` UUIDs, with the source identifiers preserved as `external_id` so imports can be re-run without duplicating rows.
+Every entity table's primary key is a `CHAR(36)` UUID, with the source identifiers preserved as `external_id` so imports can be re-run without duplicating rows.
 
 | Table                | Key                        | Purpose                                                               |
 | -------------------- | -------------------------- | --------------------------------------------------------------------- |
@@ -230,6 +231,13 @@ uvicorn app.main:app --reload
 
 The API runs at `http://localhost:8000`, with interactive docs at `/api/docs` and ReDoc at `/api/redoc`.
 
+To run the tests, which need no database:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
 ### 3. Frontend
 
 Create `frontend/.env`:
@@ -273,11 +281,11 @@ Leaderboard endpoints additionally filter by year, league, split, playoffs, patc
 Login returns a JWT bearer token carrying the username.
 `app/api/deps.py` resolves that token to a user, rejects disabled accounts, and exposes `require_admin` and `require_analyst` guards, where an `admin` satisfies any role requirement.
 
-| Role      | Access                                                    |
-| --------- | --------------------------------------------------------- |
-| `admin`   | Full CRUD on all entities, plus user management           |
-| `analyst` | Read access, including analytics endpoints                |
-| `public`  | Read access to public data (default role on registration) |
+| Role      | Access                                                                             |
+| --------- | ---------------------------------------------------------------------------------- |
+| `admin`   | Full CRUD on all entities, plus user management                                    |
+| `analyst` | Read access, including analytics endpoints                                         |
+| `public`  | Read access to public data; every account made through registration gets this role |
 
 ---
 
@@ -317,7 +325,21 @@ Any MySQL host used in its place must accept SSL connections, or the engine will
 
 ## ✅ Testing
 
-Testing was manual against a defined plan covering authentication, CRUD, database-level validation, permissions and analytics.
+The backend has a pytest suite that runs against in-memory SQLite, so it needs no MySQL server.
+It covers the authorization rules and the authentication flow:
+
+- Every write endpoint rejects anonymous callers, malformed tokens, tokens for deleted users, analysts, public accounts and disabled admins, and accepts a real admin.
+- Reads such as the team list and analytics need no token.
+- Registration always creates a public account, even when the request asks for admin, and that account cannot write.
+- Login rejects wrong passwords and disabled accounts, and the token it returns works on admin routes.
+
+The tests use the application's own token signing and role checks rather than mocks.
+GitHub Actions runs the suite on every push to `main` and on every pull request, alongside a frontend typecheck and build.
+The analytics SQL is not covered by assertions.
+
+### Course test plan
+
+The original course submission was tested manually against this plan, covering authentication, CRUD, database-level validation, permissions and analytics.
 
 | ID  | Area             | Case                                            | Expected                     |
 | --- | ---------------- | ----------------------------------------------- | ---------------------------- |
@@ -332,7 +354,7 @@ Testing was manual against a defined plan covering authentication, CRUD, databas
 | T9  | Trigger          | Insert invalid `side` into `match_player_stats` | Insert blocked with an error |
 | T10 | RBAC             | Analyst attempts an admin-only action           | `403 Forbidden`              |
 
-All ten cases passed. There is no automated test suite in the repository.
+All ten cases passed.
 
 ---
 
