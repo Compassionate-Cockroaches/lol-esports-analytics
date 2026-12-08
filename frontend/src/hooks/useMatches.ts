@@ -1,3 +1,4 @@
+import type { SortOrder } from "@/types/common";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { matchService } from "@/services/matchServices";
 import type { MatchCreate, MatchUpdate } from "@/types/match";
@@ -9,7 +10,7 @@ export const useMatches = (params?: {
   date_from?: string;
   date_to?: string;
   sort_by?: string;
-  sort_order?: string;
+  sort_order?: SortOrder;
 }) => {
   return useQuery({
     queryKey: ["matches", params],

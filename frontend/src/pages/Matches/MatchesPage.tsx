@@ -1,3 +1,4 @@
+import type { SortOrder } from "@/types/common";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -61,7 +62,7 @@ const MatchesPage: React.FC = () => {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [sortBy, setSortBy] = useState<string>("match_date");
-  const [sortOrder, setSortOrder] = useState<string>("desc");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
   const {
     data: matches,
@@ -320,7 +321,7 @@ const MatchesPage: React.FC = () => {
         <Select
           value={sortOrder}
           onValueChange={(value) => {
-            setSortOrder(value);
+            setSortOrder(value as SortOrder);
             setPage(0);
           }}
         >

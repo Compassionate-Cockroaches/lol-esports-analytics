@@ -1,3 +1,4 @@
+import type { SortOrder } from "@/types/common";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -61,7 +62,7 @@ const PlayersPage: React.FC = () => {
   const [search, setSearch] = useState("");
   const [position, setPosition] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("player_name");
-  const [sortOrder, setSortOrder] = useState<string>("asc");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
   const debouncedSearch = useDebounce(search, 500);
 
   const {
@@ -254,7 +255,7 @@ const PlayersPage: React.FC = () => {
         <Select
           value={sortOrder}
           onValueChange={(value) => {
-            setSortOrder(value);
+            setSortOrder(value as SortOrder);
             setPage(0);
           }}
         >

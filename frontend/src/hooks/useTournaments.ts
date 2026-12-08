@@ -1,3 +1,4 @@
+import type { SortOrder } from "@/types/common";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { tournamentService } from "@/services/tournamentServices";
 import type { TournamentCreate, TournamentUpdate } from "@/types/tournament";
@@ -9,7 +10,7 @@ export const useTournaments = (params?: {
   league?: string;
   playoffs?: boolean;
   sort_by?: string;
-  sort_order?: string;
+  sort_order?: SortOrder;
 }) => {
   return useQuery({
     queryKey: ["tournaments", params],

@@ -1,3 +1,4 @@
+import type { SortOrder } from "@/types/common";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -59,7 +60,7 @@ const TeamsPage: React.FC = () => {
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<string>("team_name");
-  const [sortOrder, setSortOrder] = useState<string>("asc");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
   const debouncedSearch = useDebounce(search, 500);
 
   const {
@@ -203,7 +204,7 @@ const TeamsPage: React.FC = () => {
         <Select
           value={sortOrder}
           onValueChange={(value) => {
-            setSortOrder(value);
+            setSortOrder(value as SortOrder);
             setPage(0);
           }}
         >

@@ -1,3 +1,4 @@
+import type { SortOrder } from "@/types/common";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -76,7 +77,7 @@ const TournamentsPage: React.FC = () => {
   const [leagueFilter, setLeagueFilter] = useState<string>("");
   const [playoffsFilter, setPlayoffsFilter] = useState<string>("");
   const [sortBy, setSortBy] = useState<string>("year");
-  const [sortOrder, setSortOrder] = useState<string>("desc");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
   const {
     data: tournaments,
@@ -347,7 +348,7 @@ const TournamentsPage: React.FC = () => {
         <Select
           value={sortOrder}
           onValueChange={(value) => {
-            setSortOrder(value);
+            setSortOrder(value as SortOrder);
             setPage(0);
           }}
         >

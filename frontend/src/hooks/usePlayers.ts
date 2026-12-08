@@ -1,3 +1,4 @@
+import type { SortOrder } from "@/types/common";
 import { playerService } from "@/services/playerServices";
 import type { PlayerCreate, PlayerUpdate } from "@/types/player";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +9,7 @@ export const usePlayers = (params?: {
   search?: string;
   position?: string;
   sort_by?: string;
-  sort_order?: string;
+  sort_order?: SortOrder;
 }) => {
   return useQuery({
     queryKey: ["players", params],

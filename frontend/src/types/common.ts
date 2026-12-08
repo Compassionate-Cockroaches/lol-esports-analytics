@@ -9,11 +9,13 @@ export interface PaginationState {
   pageSize: number;
 }
 
+export type SortOrder = "asc" | "desc";
+
 export interface PaginationParams {
   skip?: number;
   limit?: number;
   sort_by?: string;
-  sort_order?: "asc" | "desc";
+  sort_order?: SortOrder;
   search?: string;
   [key: string]: any;
 }
