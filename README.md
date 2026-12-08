@@ -360,12 +360,12 @@ All ten cases passed.
 
 ## 👥 Team
 
-| Name                     | Student ID | Role                     | Responsibilities                                                     |
-| ------------------------ | ---------- | ------------------------ | -------------------------------------------------------------------- |
-| **Luu Nguyen Chi Duc**   | V202200664 | Project Lead & Developer | Database design, FastAPI implementation, stored procedures, triggers |
-| **Nguyen Dai Nghia**     | V202200779 | Full Stack Developer     | React UI, data visualisation, responsive design                      |
-| **Nguyen Tuan Minh**     | V202401627 | Database Admin           | Data import, indexing, query optimisation, security configuration    |
-| **Nguyen Pham Tuan Anh** | V202401425 | QA & Documentation       | Testing, documentation, presentation                                 |
+| Name                     | Student ID | Role                     | Responsibilities                                                                  |
+| ------------------------ | ---------- | ------------------------ | --------------------------------------------------------------------------------- |
+| **Luu Nguyen Chi Duc**   | V202200664 | Project Lead & Developer | Database design, ingestion, FastAPI, stored procedures, triggers, dashboard pages |
+| **Nguyen Dai Nghia**     | V202200779 | Full Stack Developer     | React UI, data visualisation, responsive design                                   |
+| **Nguyen Tuan Minh**     | V202401627 | Database Admin           | Data import, indexing, query optimisation, security configuration                 |
+| **Nguyen Pham Tuan Anh** | V202401425 | QA & Documentation       | Testing, documentation, presentation                                              |
 
 ---
 
